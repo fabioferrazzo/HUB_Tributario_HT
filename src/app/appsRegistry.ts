@@ -6,7 +6,7 @@
 //   2. acrescente uma entrada em `hubApps` abaixo.
 // O menu lateral, a rota, as permissões e a moldura (tela cheia, nova janela, recarregar) saem daqui.
 import type { LucideIcon } from "lucide-react";
-import { ArrowLeftRight, Award, BookUser, Building2, CalendarRange, ChartPie, FileText, ClipboardCheck, FileSpreadsheet, Gauge, Landmark, ListChecks, Map as MapIcon, NotebookPen, Percent, ReceiptText, Timer, Truck, UserPlus, UserRoundCog, Wheat } from "lucide-react";
+import { ArrowLeftRight, Award, BookOpen, BookUser, Building2, CalendarRange, ChartPie, FileText, ClipboardCheck, FileSpreadsheet, Gauge, Landmark, ListChecks, Map as MapIcon, NotebookPen, Percent, ReceiptText, Timer, Truck, UserPlus, UserRoundCog, Wheat } from "lucide-react";
 import type { HubRoute, UserRole } from "../types";
 
 export type HubAppGroup = "Principal" | "Ferramentas" | "Escritório" | "Simuladores" | "Sistema";
@@ -37,6 +37,19 @@ export type HubApp = {
 const coordStandaloneVersion = "2026-07-01-coord-list-cards";
 
 export const hubApps: HubApp[] = [
+  // Manual de uso: abre como menu e também no painel ao lado (botão "?" do cabeçalho), em src/components/ManualLateral.tsx.
+  {
+    id: "manual",
+    label: "Manual de uso",
+    title: "Manual de uso do HUB",
+    icon: BookOpen,
+    group: "Principal",
+    access: "todos",
+    src: "/apps/manual/index.html",
+    mode: "embutido",
+    premium: true,
+    description: "Como usar cada menu, simulador e configuração do HUB, com imagens e busca."
+  },
   {
     id: "agenda",
     route: "agenda",

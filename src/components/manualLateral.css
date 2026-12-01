@@ -1,0 +1,194 @@
+/* Manual de uso ao lado das telas (src/components/ManualLateral.tsx). */
+
+.manual-lateral {
+  --ml-fundo: rgba(255, 255, 255, 0.98);
+  --ml-linha: #d7dee8;
+  --ml-texto: #1f3556;
+  --ml-mudo: #5b6274;
+  --ml-acento: #0f8f8e;
+  --ml-sombra: 0 22px 60px rgba(20, 35, 55, 0.24);
+  position: fixed;
+  z-index: 1150;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--ml-linha);
+  background: var(--ml-fundo);
+  color: var(--ml-texto);
+  box-shadow: var(--ml-sombra);
+}
+
+.hub-premium .manual-lateral {
+  --ml-linha: var(--hp-linha-forte);
+  --ml-texto: var(--hp-titulo);
+  --ml-mudo: var(--hp-texto-2);
+  --ml-acento: var(--hp-acento);
+  --ml-sombra: var(--hp-sombra), 0 30px 80px -30px rgba(0, 0, 0, 0.35);
+  font-family: "DM Sans", "Segoe UI", system-ui, sans-serif;
+}
+.hub-premium--escuro .manual-lateral { --ml-fundo: rgba(12, 17, 36, 0.96); }
+.hub-premium--claro .manual-lateral { --ml-fundo: rgba(250, 250, 248, 0.97); }
+
+.manual-lateral--encaixado {
+  top: 12px;
+  right: 12px;
+  bottom: 12px;
+  border-radius: var(--ht-raio, 20px);
+}
+
+.manual-lateral--flutuante {
+  border-radius: 18px;
+  resize: both;
+  min-width: 300px;
+  min-height: 260px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+}
+
+.manual-lateral--folha {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: min(72vh, 680px);
+  border-radius: 18px 18px 0 0;
+}
+
+.manual-lateral--minimizado { display: none; }
+.manual-lateral--arrastando iframe { pointer-events: none; }
+.manual-lateral--arrastando { user-select: none; }
+
+.manual-lateral-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 46px;
+  padding: 6px 8px 6px 14px;
+  border-bottom: 1px solid var(--ml-linha);
+  color: var(--ml-texto);
+}
+.manual-lateral--flutuante .manual-lateral-topo { cursor: grab; }
+.manual-lateral--arrastando .manual-lateral-topo { cursor: grabbing; }
+.manual-lateral-topo > svg { color: var(--ml-acento); flex: none; }
+.manual-lateral-topo strong {
+  font-family: Nunito, "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.manual-lateral-acoes { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.manual-lateral-acoes button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ml-mudo);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.manual-lateral-acoes button:hover { border-color: var(--ml-linha); color: var(--ml-texto); }
+.manual-lateral-acoes button:focus-visible { outline: 2px solid var(--ml-acento); outline-offset: 1px; }
+
+.manual-lateral iframe {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Alça da borda esquerda (só encaixado) */
+.manual-lateral-alca {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 8px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.manual-lateral-alca::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  width: 3px;
+  height: 44px;
+  margin-top: -22px;
+  border-radius: 99px;
+  background: var(--ml-linha);
+  transition: background 0.2s;
+}
+.manual-lateral-alca:hover::after,
+.manual-lateral--arrastando .manual-lateral-alca::after { background: var(--ml-acento); }
+
+/* Encaixado: as telas do HUB ficam ao lado do painel (o chat flutuante também se afasta). */
+@media (min-width: 900px) {
+  body.hub-manual-encaixado .app-shell { padding-right: calc(var(--hub-manual-largura, 0px) + 12px); }
+  body.hub-manual-encaixado .topbar-brand-strip,
+  body.hub-manual-encaixado .topbar .top-chip:not(.top-chip--relogio) { display: none; }
+  body.hub-manual-encaixado .chat--janela,
+  body.hub-manual-encaixado .chat-minimizado { right: calc(var(--hub-manual-largura, 0px) + 30px); }
+}
+
+.manual-minimizado {
+  position: fixed;
+  right: 18px;
+  bottom: 70px;
+  z-index: 1150;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #232f6b;
+  color: #fff;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(20, 35, 55, 0.28);
+  cursor: pointer;
+}
+.hub-premium .manual-minimizado { font-family: "DM Sans", "Segoe UI", system-ui, sans-serif; }
+.manual-minimizado:focus-visible { outline: 2px solid #72b1a6; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .manual-lateral-acoes button,
+  .manual-lateral-alca::after { transition: none; }
+}
+
+/* Imagem do manual ampliada sobre o HUB */
+.manual-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(6, 10, 24, 0.66);
+  backdrop-filter: blur(4px);
+  cursor: zoom-out;
+}
+.manual-zoom figure { margin: 0; max-width: min(1320px, 96vw); text-align: center; }
+.manual-zoom img { display: block; max-width: 100%; max-height: calc(100vh - 110px); margin: 0 auto; border-radius: 12px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.manual-zoom figcaption { margin-top: 10px; color: #e8edf7; font-size: 13.5px; }
+.manual-zoom button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(14, 19, 38, 0.8);
+  color: #fff;
+  cursor: pointer;
+}

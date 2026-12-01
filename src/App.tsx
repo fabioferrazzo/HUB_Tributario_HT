@@ -25,6 +25,8 @@ import { listAppUsers } from "./lib/usersRepository";
 import { markAllAppNotificationsRead, markAppNotificationRead, syncAppNotifications } from "./lib/notificationsRepository";
 import { CarregamentoModulo } from "./components/CarregamentoModulo";
 import { InstalarDesktop } from "./components/InstalarDesktop";
+import { ManualLateral, type ManualPedido } from "./components/ManualLateral";
+import { MANUAL_ROTA, secaoDoManual, secaoValida } from "./app/manualAjuda";
 import { hubDesktop } from "./lib/desktop";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 
@@ -103,6 +105,29 @@ export function App() {
     };
   }, [user]);
   const [route, setRoute] = useState<HubRoute>(() => readRouteFromHash() || "home");
+  // Manual de uso no painel ao lado (botão "?" do cabeçalho). Continua aberto ao recarregar a aba.
+  const [manual, setManual] = useState<ManualPedido | null>(() => {
+    try {
+      const secao = secaoValida(window.sessionStorage.getItem("hub_manual_aberto"));
+      return secao && !windowMode ? { secao, vez: 1 } : null;
+    } catch {
+      return null;
+    }
+  });
+  useEffect(() => {
+    try {
+      if (manual) window.sessionStorage.setItem("hub_manual_aberto", manual.secao);
+      else window.sessionStorage.removeItem("hub_manual_aberto");
+    } catch {
+      // sem armazenamento: vale só nesta visita
+    }
+  }, [manual]);
+  const abrirManual = useCallback((secao: string) => {
+    setManual((atual) => ({ secao: secaoValida(secao) || "inicio", vez: (atual?.vez ?? 0) + 1 }));
+  }, []);
+  const rotaAtualRef = useRef<HubRoute>("home");
+  const rotaAnteriorRef = useRef<HubRoute>("home");
+  const rotasVisiveisRef = useRef<string[]>([]);
   const workspaceRef = useRef<HTMLElement | null>(null);
   const [workspaceFullscreen, setWorkspaceFullscreen] = useState(false);
 
@@ -281,6 +306,42 @@ export function App() {
     };
   }, [hubUsers, lembretesVersion, pautasVersion, tasksVersion, user]);
 
+  // Conversa com o manual (no menu, no painel ao lado ou em janela separada aberta pelo HUB).
+  useEffect(() => {
+    function aoMensagem(event: MessageEvent) {
+      if (event.origin !== window.location.origin) return;
+      const tipo = typeof event.data?.type === "string" ? event.data.type : "";
+      if (!tipo.startsWith("hub:manual-")) return;
+      if (tipo === "hub:manual-pronto") {
+        try {
+          (event.source as Window | null)?.postMessage({ type: "hub:manual-rotas", rotas: rotasVisiveisRef.current }, window.location.origin);
+        } catch {
+          // janela já fechada
+        }
+        return;
+      }
+      if (tipo === "hub:manual-ao-lado") {
+        abrirManual(secaoValida(event.data.secao) || "inicio");
+        if (rotaAtualRef.current === MANUAL_ROTA) setRoute(rotaAnteriorRef.current === MANUAL_ROTA ? "home" : rotaAnteriorRef.current);
+        return;
+      }
+      if (tipo === "hub:manual-ir") {
+        const rota = typeof event.data.rota === "string" ? event.data.rota : "";
+        if (!rotasVisiveisRef.current.includes(rota)) return;
+        // Vindo do manual aberto como menu: ele passa para o painel ao lado, na mesma seção.
+        if (rotaAtualRef.current === MANUAL_ROTA) abrirManual(secaoValida(event.data.secao) || secaoDoManual(rota));
+        setRoute(rota as HubRoute);
+        setMenuOpen(false);
+      }
+    }
+    window.addEventListener("message", aoMensagem);
+    return () => window.removeEventListener("message", aoMensagem);
+  }, [abrirManual]);
+
+  useEffect(() => {
+    if (route !== MANUAL_ROTA) rotaAnteriorRef.current = route;
+  }, [route]);
+
   if (!user) {
     return (
       <LoginScreen
@@ -306,6 +367,8 @@ export function App() {
   const currentApp = findAppByRoute(currentRoute);
   const isHubScreen = !currentApp;
   const appEmbedded = currentApp?.mode === "embutido";
+  rotaAtualRef.current = currentRoute;
+  rotasVisiveisRef.current = visibleRoutes.map((item) => item.id);
 
   function openRouteWindow() {
     const width = Math.min(1440, window.screen.availWidth || 1440);
@@ -345,6 +408,7 @@ export function App() {
 
   function handleSignOut() {
     saindoRef.current = true;
+    setManual(null);
     signOut();
     setUser(null);
     setRoute("home");
@@ -563,6 +627,7 @@ export function App() {
           onNotificationRead={handleNotificationRead}
           onNotificationsReadAll={handleAllNotificationsRead}
           chatNaoLidas={chatNaoLidas}
+          onAjuda={currentRoute === MANUAL_ROTA ? undefined : () => abrirManual(secaoDoManual(currentRoute))}
           onChat={() => (currentRoute === "chat" ? undefined : setChatJanela((atual) => (atual === "aberto" ? "fechado" : "aberto")))}
         />
         <section className={`workspace-body ${workspaceFullscreen && isHubScreen ? "workspace-body--fullscreen" : ""}`} ref={workspaceRef}>
@@ -582,6 +647,7 @@ export function App() {
           onSair={handleSignOut}
         />
       ) : null}
+      {manual ? <ManualLateral pedido={manual} secaoDaTela={secaoDoManual(currentRoute)} onFechar={() => setManual(null)} /> : null}
       {currentRoute !== "chat" ? (
         <ChatCentral hubUsers={hubUsers} janela={chatJanela} modo="janela" onJanela={setChatJanela} onNaoLidas={setChatNaoLidas} user={user} />
       ) : null}

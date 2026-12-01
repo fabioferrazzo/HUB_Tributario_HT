@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de uso · HUB Depto Tributário</title>
+<script src="/apps/hub-premium-app.js"></script>
+<link rel="stylesheet" href="manual.css?v=1">
+</head>
+<body class="mn">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-livro" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-lado" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></symbol>
+    <symbol id="i-ir" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-dica" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+    <symbol id="i-atencao" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-sumario" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M3 12h12"/><path d="M3 18h15"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-ampliar" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+    <symbol id="i-topo" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  </defs>
+</svg>
+
+<header class="mn-topo">
+  <button class="mn-botao mn-botao--icone mn-so-estreito" id="mn-abrir-sumario" type="button" aria-controls="mn-sumario" aria-expanded="false" title="Sumário">
+    <svg class="mn-ic"><use href="#i-sumario"/></svg><span class="sr">Sumário</span>
+  </button>
+  <div class="mn-marca">
+    <span class="mn-marca-ic"><svg class="mn-ic"><use href="#i-livro"/></svg></span>
+    <div>
+      <span class="mn-rotulo">HUB Depto Tributário</span>
+      <strong>Manual de uso</strong>
+    </div>
+  </div>
+  <label class="mn-busca">
+    <svg class="mn-ic"><use href="#i-busca"/></svg>
+    <span class="sr">Buscar no manual</span>
+    <input id="mn-busca" type="search" placeholder="Buscar no manual (ex.: senha, pauta, Fator R)" autocomplete="off">
+    <span class="mn-busca-total" id="mn-busca-total" aria-live="polite"></span>
+  </label>
+  <button class="mn-botao" id="mn-ao-lado" type="button" hidden title="Deixar o manual aberto ao lado das telas do HUB">
+    <svg class="mn-ic"><use href="#i-lado"/></svg><span>Abrir ao lado</span>
+  </button>
+</header>
+
+<div class="mn-corpo">
+  <nav class="mn-sumario" id="mn-sumario" aria-label="Sumário do manual">
+    <div class="mn-sumario-topo mn-so-estreito">
+      <strong>Sumário</strong>
+      <button class="mn-botao mn-botao--icone" id="mn-fechar-sumario" type="button" title="Fechar o sumário"><svg class="mn-ic"><use href="#i-fechar"/></svg><span class="sr">Fechar</span></button>
+    </div>
+    <ol class="mn-sumario-lista" id="mn-sumario-lista"></ol>
+  </nav>
+  <div class="mn-veu mn-so-estreito" id="mn-veu" hidden></div>
+
+  <main class="mn-conteudo" id="mn-conteudo">
+
+    <section class="mn-capa" id="inicio" data-grupo="Começo" data-titulo="Apresentação">
+      <span class="mn-rotulo">Manual de uso · H. Teixeira Contabilidade</span>
+      <h1>Tudo o que o HUB faz, <b>menu a menu</b></h1>
+      <p>O HUB reúne num só lugar as ferramentas do Departamento Tributário: comunicação da equipe, tarefas, arquivos, controles do escritório e simuladores. Leia a seção 1 primeiro; as demais podem ser consultadas quando precisar.</p>
+      <div class="mn-capa-dicas">
+        <div><span class="mn-tecla">?</span><p>No cabeçalho do HUB, o botão <strong>?</strong> abre este manual ao lado, já na seção da tela em que você está.</p></div>
+        <div><span class="mn-tecla"><svg class="mn-ic"><use href="#i-ir"/></svg></span><p><strong>Ir para a tela</strong>, no alto de cada seção, abre o menu correspondente sem fechar o manual.</p></div>
+        <div><span class="mn-tecla"><svg class="mn-ic"><use href="#i-busca"/></svg></span><p>A <strong>busca</strong> filtra as seções pela palavra digitada e marca onde ela aparece.</p></div>
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section class="mn-secao" id="primeiros-passos" data-grupo="Começo">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 01 · Começo</span>
+        <h2>Primeiros passos</h2>
+      </header>
+
+      <div class="mn-sub" id="acesso">
+        <h3>Acesso e primeira senha</h3>
+        <figure class="mn-figura"><img src="img/entrada.webp" alt="Tela de entrada do HUB: e-mail, senha e botão Entrar" width="1200" height="750" loading="lazy"><figcaption>Tela de entrada do HUB.</figcaption></figure>
+        <ol class="mn-passos">
+          <li>Abra no Chrome: <strong>hub-depto-tributario-ht.netlify.app</strong> (salve nos favoritos).</li>
+          <li>Entre com o seu e-mail e a <strong>senha provisória</strong> que chegou por e-mail (assunto “Seu acesso ao HUB Depto Tributário”; procure também em Spam e Promoções).</li>
+          <li>Na primeira entrada, o HUB abre a janela <strong>Crie sua senha</strong>: informe a senha provisória, a nova senha e a confirmação. A nova senha precisa ter <strong>8 caracteres ou mais, letras e números</strong> e ser diferente da provisória. Os requisitos ficam verdes quando atendidos.</li>
+          <li>Clique em <strong>Criar senha e entrar</strong>. Pronto: o HUB abre no Quadro geral.</li>
+        </ol>
+        <figure class="mn-figura mn-figura--estreita"><img src="img/primeiro-acesso.webp" alt="Janela Crie sua senha, com as regras conferidas na hora" width="510" height="610" loading="lazy"><figcaption>Primeiro acesso: troca obrigatória da senha provisória.</figcaption></figure>
+        <p class="mn-dica"><svg class="mn-ic"><use href="#i-dica"/></svg><span>Para trocar a senha depois: menu lateral › <strong>Trocar senha</strong> (confirme a senha atual e escolha a nova). Se a opção não aparecer, a coordenação definiu a sua senha; peça a troca ao administrador. Esqueceu a senha? Peça ao administrador uma nova senha provisória.</span></p>
+      </div>
+
+      <div class="mn-sub" id="a-tela">
+        <h3>A tela</h3>
+        <div class="mn-tabela"><table>
+          <thead><tr><th>Área</th><th>O que tem</th></tr></thead>
+          <tbody>
+            <tr><td>Menu lateral (esquerda)</td><td>Todos os menus, em grupos: Principal, Ferramentas, Escritório, Simuladores e Sistema. O botão no topo do menu recolhe e expande o menu.</td></tr>
+            <tr><td>Cabeçalho (topo)</td><td>Nome da tela, <strong>tela cheia</strong>, <strong>abrir em janela separada</strong>, data, relógio, <strong>?</strong> (manual), atalho do <strong>Chat</strong>, <strong>sino</strong> de notificações e o seu avatar.</td></tr>
+            <tr><td>Rodapé do menu</td><td><strong>Personalizar visual</strong>, <strong>Instalar no PC</strong>, <strong>Trocar senha</strong> e <strong>Sair</strong>.</td></tr>
+            <tr><td>Rodapé da tela</td><td>Faixa de notícias tributárias.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="mn-sub" id="sino">
+        <h3>Sino de notificações</h3>
+        <p>O número vermelho no sino mostra o que há de novo para você: pautas, avisos, comentários, mensagens do chat, registros e lembretes da coordenação. Clique na notificação para ir direto ao item.</p>
+      </div>
+
+      <div class="mn-sub" id="tela-cheia">
+        <h3>Tela cheia e janela separada</h3>
+        <ul class="mn-lista">
+          <li><strong>Tela cheia</strong> (ícone de setas no cabeçalho): mostra só a tela atual; tecle <strong>Esc</strong> para sair.</li>
+          <li><strong>Abrir em janela separada</strong> (ícone de seta para fora): abre a tela numa janela própria, útil para deixar, por exemplo, o Chat ou a Agenda num segundo monitor.</li>
+        </ul>
+      </div>
+
+      <div class="mn-sub" id="manual-ao-lado">
+        <h3>Este manual ao lado das telas</h3>
+        <ul class="mn-lista">
+          <li>Botão <strong>?</strong> no cabeçalho: abre o manual ao lado, na seção da tela atual.</li>
+          <li>No painel do manual: <strong>Ajuda desta tela</strong> (alvo) volta à seção da tela aberta; <strong>Soltar</strong> transforma o painel numa janela flutuante, que você arrasta pelo título e redimensiona pelo canto; <strong>Encaixar ao lado</strong> o devolve à direita, com as telas do HUB ajustadas ao lado; <strong>Minimizar</strong> e <strong>Fechar</strong>.</li>
+          <li>Encaixado, arraste a borda esquerda do painel para deixá-lo mais largo ou mais estreito.</li>
+        </ul>
+      </div>
+
+      <div class="mn-sub" id="visual">
+        <h3>Visual: tema, tamanho e cores</h3>
+        <div class="mn-duas">
+          <div>
+            <p>No rodapé do menu › <strong>Personalizar visual</strong>:</p>
+            <ul class="mn-lista">
+              <li><strong>Tema</strong>: escuro ou claro (ícone de sol/lua).</li>
+              <li><strong>Tamanho do texto</strong>: compacto ou ampliado (botão <strong>T</strong>); o ampliado aumenta letras, botões e ícones.</li>
+              <li><strong>Cores</strong>: cor de destaque, intensidade, luzes e cantos. O botão <strong>Restaurar padrão H. Teixeira</strong> volta ao original.</li>
+            </ul>
+            <p>A escolha vale para este navegador. Quem preferir o visual antigo usa <strong>Visual clássico</strong> no topo do Quadro geral (e <strong>Visual premium</strong> para voltar).</p>
+          </div>
+          <figure class="mn-figura mn-figura--estreita"><img src="img/personalizar-visual.webp" alt="Painel Personalizar visual: tema, tamanho do texto, cor de destaque e Restaurar padrão H. Teixeira" width="440" height="900" loading="lazy"><figcaption>Painel Personalizar visual.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="mn-sub" id="instalar">
+        <h3>Instalar no PC</h3>
+        <p>Menu lateral › <strong>Instalar no PC</strong> cria um atalho do HUB na Área de Trabalho, que abre como um aplicativo, sem as barras do navegador. É opcional: pelo navegador tudo funciona igual.</p>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="mn-secao" id="quadro-geral" data-grupo="Principal" data-rota="home" data-caminho="Menu › Principal › Quadro geral">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 02 · Principal</span>
+        <h2>Quadro geral</h2>
+      </header>
+      <p class="mn-lead">A tela inicial resume a semana: o que a coordenação avisou, as pautas abertas, os vencimentos e as suas tarefas. Comece o dia por aqui.</p>
+      <figure class="mn-figura"><img src="img/quadro-geral.webp" alt="Quadro geral: menu à esquerda, aviso da coordenação, pautas abertas, vencimentos e tarefas da semana" width="1200" height="750" loading="lazy"><figcaption>Quadro geral, no tema claro.</figcaption></figure>
+      <div class="mn-tabela"><table>
+        <thead><tr><th>Bloco</th><th>O que mostra</th></tr></thead>
+        <tbody>
+          <tr><td>Aviso da Coordenação</td><td>Recado da coordenação para toda a equipe, no topo.</td></tr>
+          <tr><td>Pautas · Coordenação</td><td>Total de pautas abertas, as em destaque e os contadores: vencem nesta semana, atrasadas e prioridade alta.</td></tr>
+          <tr><td>Vencimentos da semana</td><td>Os dias da semana com os vencimentos da Agenda tributária; o dia de hoje fica destacado.</td></tr>
+          <tr><td>Tarefas da semana</td><td>Suas tarefas do Calendário com prazo nesta semana.</td></tr>
+          <tr><td>Avisos recentes</td><td>Últimos avisos do Quadro de Avisos (geral e os particulares para você).</td></tr>
+          <tr><td>Pautas da semana e atrasadas</td><td>Lista das pautas com prazo na semana e das atrasadas.</td></tr>
+        </tbody>
+      </table></div>
+      <p>No alto da tela:</p>
+      <ul class="mn-lista">
+        <li><strong>‹ Semana ›</strong>: navega para semanas anteriores ou seguintes (<strong>ATUAL</strong> marca a semana corrente).</li>
+        <li><strong>T</strong>, <strong>lua/sol</strong> e <strong>paleta</strong>: tamanho do texto, tema e cores (ver seção 1).</li>
+        <li><strong>Visual clássico</strong>: volta ao visual antigo do HUB.</li>
+      </ul>
+      <div class="mn-cores" aria-label="Cores com significado">
+        <span class="mn-cor mn-cor--urgente">Coral: atrasado ou urgente</span>
+        <span class="mn-cor mn-cor--prazo">Âmbar: prazo, vencimento ou prioridade média</span>
+        <span class="mn-cor mn-cor--info">Tons frios: informação</span>
+      </div>
+      <p class="mn-dica"><svg class="mn-ic"><use href="#i-dica"/></svg><span>Passe o mouse sobre um item para ver as ações (editar, excluir, abrir).</span></p>
+    </section>
+
+    <!-- 3 -->
+    <section class="mn-secao" id="chat" data-grupo="Principal" data-rota="chat" data-caminho="Menu › Principal › Chat">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 03 · Principal</span>
+        <h2>Chat</h2>
+      </header>
+      <p class="mn-lead">Conversas entre os colegas, individuais ou em grupo, sem sair do HUB.</p>
+      <div class="mn-duas">
+        <ol class="mn-passos">
+          <li><strong>Nova conversa</strong>: escolha o colega. <strong>Novo grupo</strong>: dê um nome e marque os participantes.</li>
+          <li>Escreva a mensagem e tecle <strong>Enter</strong> (Shift+Enter quebra a linha).</li>
+          <li>Formatação: <strong>negrito</strong>, <em>itálico</em>, sublinhado e grifo pela barra do campo de mensagem.</li>
+          <li><strong>Anexos</strong>: clique no clipe ou arraste o arquivo para a conversa.</li>
+          <li><strong>Chamar atenção</strong>: faz a janela do colega tremer e tocar um bipe. Use no máximo 3 vezes seguidas; depois fica 30 minutos desativado.</li>
+        </ol>
+        <figure class="mn-figura mn-figura--estreita"><img src="img/chat.webp" alt="Janela do Chat aberta sobre o Quadro geral, com Chamar atenção e caixa de mensagem" width="430" height="750" loading="lazy"><figcaption>Janela do Chat.</figcaption></figure>
+      </div>
+      <h3>Bom saber</h3>
+      <ul class="mn-lista">
+        <li>O atalho do Chat no cabeçalho mostra quantas mensagens novas há; o sino também avisa.</li>
+        <li><strong>Ativar alertas</strong> (no topo do Chat) libera as notificações do navegador.</li>
+        <li>A janela pode ser minimizada, fechada ou aberta separada (flutuante).</li>
+        <li>O administrador só vê as conversas de que participa.</li>
+      </ul>
+      <p class="mn-atencao"><svg class="mn-ic"><use href="#i-atencao"/></svg><span>As mensagens ficam guardadas por <strong>30 dias</strong>. Use o botão de <strong>baixar</strong> (canto superior direito) para salvar uma cópia antes disso.</span></p>
+    </section>
+
+    <!-- 4 -->
+    <section class="mn-secao" id="pautas" data-grupo="Ferramentas" data-rota="pautas" data-caminho="Menu › Ferramentas › Pautas">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 04 · Ferramentas</span>
+        <h2>Pautas e Quadro de Avisos</h2>
+      </header>
+      <p class="mn-lead">O menu Pautas tem duas abas: <strong>Pautas</strong> (assuntos da coordenação para acompanhar) e <strong>Quadro de Avisos</strong> (recados da equipe).</p>
+      <div class="mn-sub" id="pautas-lista">
+        <h3>Pautas</h3>
+        <ul class="mn-lista">
+          <li>Só a coordenação (administrador) cria, edita, destaca e encerra pautas; todos acompanham e comentam.</li>
+          <li><strong>‹ Mês ›</strong> e <strong>Mês atual</strong> escolhem o período. Os filtros rápidos mostram: Todas, Minhas, Destaques, Alta, Atrasadas, Sem prazo e Concluídas. O campo <strong>Buscar</strong> procura no texto.</li>
+          <li>Cada pauta mostra título, descrição, para quem é, prazo, prioridade (Alta, Normal) e a situação.</li>
+          <li><strong>Comentários</strong> (abaixo de cada pauta): escreva dúvidas e atualizações; quem acompanha a pauta é avisado no sino.</li>
+          <li><strong>PDF</strong>, <strong>XLSX</strong> e <strong>E-mail</strong> exportam ou enviam a lista filtrada.</li>
+          <li>Pautas concluídas continuam visíveis por 7 dias e depois saem da sua lista.</li>
+        </ul>
+        <figure class="mn-figura"><img src="img/pautas.webp" alt="Pautas: filtros por situação, pauta em destaque e ações Concluir, Editar, Destacar e Excluir" width="1200" height="900" loading="lazy"><figcaption>Pautas: filtros, pauta em destaque e ações.</figcaption></figure>
+      </div>
+      <div class="mn-sub" id="quadro-de-avisos">
+        <h3>Quadro de Avisos</h3>
+        <ul class="mn-lista">
+          <li><strong>Quadro geral</strong>: avisos para toda a equipe. <strong>Quadro particular</strong>: avisos só para você (por exemplo, lembretes da coordenação).</li>
+          <li>Qualquer usuário publica aviso no quadro geral ou para um colega específico; o texto aceita negrito, listas e grifo.</li>
+          <li>Todos podem comentar nos avisos gerais e nos particulares destinados a si.</li>
+          <li>Avisos da coordenação com prazo de validade somem sozinhos ao vencer; quando a coordenação conclui um lembrete, ele fica opaco com “Concluído pela coordenação” por 5 dias.</li>
+        </ul>
+        <figure class="mn-figura"><img src="img/quadro-de-avisos.webp" alt="Quadro de Avisos: espaços do quadro e o formulário Novo aviso à direita" width="1200" height="900" loading="lazy"><figcaption>Quadro de Avisos e o formulário Novo aviso.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="mn-secao" id="calendario" data-grupo="Ferramentas" data-rota="tarefas" data-caminho="Menu › Ferramentas › Calendário de Tarefas">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 05 · Ferramentas</span>
+        <h2>Calendário de Tarefas</h2>
+      </header>
+      <p class="mn-lead">Suas tarefas com prazo, num calendário e numa lista ao lado.</p>
+      <figure class="mn-figura"><img src="img/calendario.webp" alt="Calendário de Tarefas: mês com o dia de hoje marcado e o painel Minhas tarefas" width="1200" height="900" loading="lazy"><figcaption>Calendário de Tarefas e o painel Minhas tarefas.</figcaption></figure>
+      <ol class="mn-passos">
+        <li><strong>Nova tarefa</strong> (painel “Minhas tarefas”) ou <strong>duplo clique</strong> num dia do calendário.</li>
+        <li>Preencha título, data e hora, prioridade e a descrição (aceita negrito, listas e grifo).</li>
+        <li><strong>Salvar</strong>. A tarefa aparece no dia e na lista; no prazo, o HUB mostra um lembrete com <strong>Dispensar</strong> ou <strong>Soneca (5 min)</strong>.</li>
+        <li>Para concluir, editar ou excluir, passe o mouse sobre a tarefa.</li>
+      </ol>
+      <div class="mn-tabela"><table>
+        <thead><tr><th>Recurso</th><th>Para que serve</th></tr></thead>
+        <tbody>
+          <tr><td>‹ › e <strong>Hoje</strong></td><td>Navegar entre meses e voltar ao dia atual.</td></tr>
+          <tr><td><strong>Mês</strong>, <strong>Agenda</strong>, <strong>Lista</strong></td><td>Três formas de ver as tarefas.</td></tr>
+          <tr><td>Filtros <strong>Minhas</strong>, <strong>Todas</strong>, <strong>Abertas</strong> e <strong>Buscar</strong></td><td>Recortar a lista.</td></tr>
+          <tr><td><strong>PDF</strong>, <strong>XLSX</strong>, <strong>Enviar por e-mail</strong></td><td>Exportar ou enviar a lista.</td></tr>
+          <tr><td><strong>.ics</strong></td><td>Levar as tarefas para o Google Agenda ou o Outlook.</td></tr>
+          <tr><td><strong>Notif. bloqueadas</strong></td><td>Aparece quando o navegador bloqueia avisos; clique para liberar.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="mn-secao" id="arquivos" data-grupo="Ferramentas" data-rota="arquivos" data-caminho="Menu › Ferramentas › Arquivos">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 06 · Ferramentas</span>
+        <h2>Arquivos e Links úteis</h2>
+      </header>
+      <div class="mn-sub" id="arquivos-biblioteca">
+        <h3>Arquivos</h3>
+        <p>Biblioteca de documentos e atalhos da equipe (modelos, guias, anexos, pastas do Google Drive).</p>
+        <ol class="mn-passos">
+          <li>No painel <strong>Novo arquivo</strong>, informe o <strong>Título</strong> e escolha a <strong>Pasta</strong> e a <strong>Categoria</strong> (Google Drive, Modelo, Guia, Anexo, Outro).</li>
+          <li>Para um atalho, cole a <strong>URL</strong>. Para um arquivo, arraste-o para “Arraste arquivos aqui” ou clique para selecionar.</li>
+          <li>Em <strong>Visibilidade</strong>, escolha <strong>Todos os usuários</strong> (global) ou <strong>Somente eu</strong> (pessoal).</li>
+          <li><strong>Salvar arquivo</strong>.</li>
+        </ol>
+        <p>Na lista, filtre por pasta e categoria, ou use <strong>Buscar</strong>. <strong>Nova pasta</strong> organiza a biblioteca.</p>
+        <p class="mn-dica"><svg class="mn-ic"><use href="#i-dica"/></svg><span>Permissões: todos enviam arquivos e baixam os publicados; cada um edita e exclui só o que enviou; o administrador edita e exclui tudo.</span></p>
+      </div>
+      <div class="mn-sub" id="links" data-rota="links" data-caminho="Menu › Ferramentas › Links úteis">
+        <h3>Links úteis</h3>
+        <p>Sites usados no dia a dia (Domínio, Onvio, Receita Federal, Sefaz-RS e outros). Para incluir: <strong>Título</strong>, <strong>URL</strong> e <strong>Escopo</strong> (<strong>Global</strong>, para todos, ou <strong>Pessoal</strong>, só para você) › <strong>Salvar link</strong>. Clique no nome do link para abrir o site.</p>
+        <figure class="mn-figura"><img src="img/links.webp" alt="Links úteis: lista com busca e o formulário Novo link" width="1200" height="900" loading="lazy"><figcaption>Links úteis e o formulário Novo link.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="mn-secao" id="agenda" data-grupo="Ferramentas" data-rota="agenda" data-caminho="Menu › Ferramentas › Agenda tributária">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 07 · Ferramentas</span>
+        <h2>Agenda tributária</h2>
+      </header>
+      <p class="mn-lead">Calendário de vencimentos federais, do ICMS/RS e do ISS, mês a mês.</p>
+      <figure class="mn-figura"><img src="img/agenda.webp" alt="Agenda tributária: navegação por mês, filtros por esfera e botão Atualizar / Importar" width="1200" height="900" loading="lazy"><figcaption>Agenda tributária: mês, filtros e atualização.</figcaption></figure>
+      <ul class="mn-lista">
+        <li><strong>‹ Mês ›</strong>: troca o mês. Clique num dia para ver as obrigações que vencem nele.</li>
+        <li><strong>Filtros</strong>: Todos; Federal (Pessoa Física, PJ Federal, Acessórias, Retenções, Simples/MEI, Servidor); Estadual (ICMS/RS); Municipal (ISS).</li>
+        <li><strong>Atualizar</strong>: a agenda se atualiza sozinha pela Receita Federal e pela Sefaz-RS. A Receita costuma publicar a agenda do mês nos últimos dias do mês anterior; se o mês aparecer “não carregado”, use <strong>Atualizar / Importar</strong> ou <strong>Ver no gov.br</strong>.</li>
+        <li><strong>ISS de São Francisco de Paula</strong>: fixo no dia 20; mudanças devem ser conferidas na Prefeitura.</li>
+      </ul>
+      <p class="mn-dica"><svg class="mn-ic"><use href="#i-dica"/></svg><span>Os vencimentos da semana também aparecem no Quadro geral.</span></p>
+    </section>
+
+    <!-- 8 -->
+    <section class="mn-secao" id="pomodoro" data-grupo="Ferramentas" data-rota="pomodoro" data-caminho="Menu › Ferramentas › Pomodoro">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 08 · Ferramentas</span>
+        <h2>Pomodoro e Checklist</h2>
+      </header>
+      <div class="mn-sub" id="pomodoro-foco">
+        <h3>Pomodoro</h3>
+        <div class="mn-duas">
+          <div>
+            <p>Cronômetro de foco: blocos de concentração (25 minutos) intercalados com pausas.</p>
+            <ul class="mn-lista">
+              <li>Escolha <strong>Foco</strong>, <strong>Pausa</strong> ou <strong>Longa</strong> e clique em <strong>Iniciar</strong>. A engrenagem ajusta os tempos.</li>
+              <li><strong>Abrir Mini Player</strong> deixa o cronômetro flutuando sobre outras janelas.</li>
+              <li><strong>Anotações</strong>: bloco de notas rápidas, com arquivamento.</li>
+              <li><strong>Novo lembrete</strong>: avisa daqui a X minutos ou numa data e hora.</li>
+            </ul>
+          </div>
+          <figure class="mn-figura mn-figura--estreita"><img src="img/pomodoro.webp" alt="Pomodoro: modos Foco, Pausa e Longa, cronômetro e botão Iniciar" width="550" height="600" loading="lazy"><figcaption>Pomodoro.</figcaption></figure>
+        </div>
+      </div>
+      <div class="mn-sub" id="checklist" data-rota="app:checklist" data-caminho="Menu › Ferramentas › Checklist">
+        <h3>Checklist</h3>
+        <p>Listas de verificação pessoais, guardadas no HUB (abrem de qualquer computador).</p>
+        <ol class="mn-passos">
+          <li><strong>Novo checklist</strong> › dê um nome › inclua os itens.</li>
+          <li>Marque os itens conforme concluir. As abas <strong>Ativos</strong> e <strong>Histórico</strong> separam o que está em andamento do que foi arquivado.</li>
+          <li><strong>Compartilhar</strong>: escolha colegas ou <strong>Toda a equipe</strong>. Sem compartilhar, só você vê.</li>
+        </ol>
+        <p class="mn-atencao"><svg class="mn-ic"><use href="#i-atencao"/></svg><span>Checklists arquivados ficam 60 dias no histórico e depois são excluídos com seus anexos. Para avisar um colega de algo, use o Quadro de Avisos ou o Calendário de Tarefas.</span></p>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="mn-secao" id="consultor" data-grupo="Ferramentas" data-rota="app:consultor-cte" data-caminho="Menu › Ferramentas › Consultor CT-e/MDF-e">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 09 · Ferramentas</span>
+        <h2>Consultor CT-e/MDF-e</h2>
+      </header>
+      <p class="mn-lead">Motor de decisão para transporte: diz quais documentos emitir (CT-e, MDF-e) e como tributar a operação, com base na legislação indicada no topo (“Base normativa”).</p>
+      <figure class="mn-figura"><img src="img/consultor.webp" alt="Consultor CT-e/MDF-e: consulta guiada em 4 etapas" width="1200" height="900" loading="lazy"><figcaption>Consulta guiada em 4 etapas.</figcaption></figure>
+      <ol class="mn-etapas">
+        <li><strong>Operação</strong><span>Data, UF e município de início e de término, UFs de descarregamento e de percurso.</span></li>
+        <li><strong>Emissor e tomador</strong><span>Quem transporta e quem contrata.</span></li>
+        <li><strong>Tributação e cadeia</strong><span>Regime e situação tributária da operação.</span></li>
+        <li><strong>MDF-e e revisão</strong><span>Conferência final e resultado.</span></li>
+      </ol>
+      <p>Use <strong>Próxima etapa</strong> para avançar; o HUB aponta o que faltar preencher. <strong>Exemplo RS → SC</strong> e <strong>Exemplo SP · art. 316</strong> preenchem casos prontos para estudo. Com o resultado, <strong>Gerar ficha</strong> e <strong>Imprimir</strong> produzem o documento da análise; <strong>Limpar</strong> recomeça.</p>
+      <p>Abas: <strong>Consulta guiada</strong> (o passo a passo), <strong>Exemplos</strong> (casos comentados) e <strong>Relatório</strong> (a análise completa da consulta feita).</p>
+    </section>
+
+    <!-- 10 -->
+    <section class="mn-secao" id="avaliacoes" data-grupo="Escritório" data-rota="avaliacoes" data-caminho="Menu › Escritório › Avaliações">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 10 · Escritório</span>
+        <h2>Avaliações</h2>
+      </header>
+      <p class="mn-lead">Avaliação mensal por desempenho. O colaborador faz a autoavaliação; a coordenação corrige, dá o feedback e finaliza.</p>
+      <div class="mn-fluxo" aria-label="Situações da avaliação">
+        <span>Não iniciada</span><i aria-hidden="true"></i><span>Aguardando correção</span><i aria-hidden="true"></i><span>Em correção</span><i aria-hidden="true"></i><span class="mn-fluxo-fim">Finalizada</span>
+      </div>
+      <h3>Colaborador: Minhas avaliações</h3>
+      <ol class="mn-passos">
+        <li>Escolha a <strong>Competência da avaliação</strong> (mês).</li>
+        <li>Em <strong>Critérios e notas</strong>, dê a nota de cada critério (0 a 10, até duas casas decimais) e a <strong>Justificativa</strong>. O total é a média dos 7 critérios.</li>
+        <li>Escreva sugestões, se quiser, e anexe arquivos.</li>
+        <li><strong>Salvar para a coordenação</strong>. Enquanto não salvar, fica como rascunho só seu.</li>
+        <li>Depois da correção, leia o <strong>Feedback</strong> e as <strong>Recomendações da coordenação</strong>. Se discordar, envie uma <strong>Réplica</strong> (sem alterar a avaliação).</li>
+      </ol>
+      <p>A coordenação pode devolver a avaliação para ajustes ou reabri-la.</p>
+      <h3>Coordenação: Painel da coordenação</h3>
+      <p>Por competência, mostra as colunas Aguardando correção, Em correção, Réplicas recebidas e Finalizadas, além de quem ainda não enviou. Permite corrigir, finalizar, reabrir, exportar o consolidado (XLSX) e enviar as finalizadas por e-mail.</p>
+      <figure class="mn-figura"><img src="img/avaliacoes.webp" alt="Avaliações: painel da coordenação por competência, com as colunas de situação" width="1200" height="560" loading="lazy"><figcaption>Painel da coordenação.</figcaption></figure>
+    </section>
+
+    <!-- 11 -->
+    <section class="mn-secao" id="registros" data-grupo="Escritório" data-rota="registros" data-caminho="Menu › Escritório › Registros">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 11 · Escritório</span>
+        <h2>Registros</h2>
+      </header>
+      <p class="mn-lead">Empresas novas, clientes vindos de outros escritórios e alterações contratuais, que chegam do Societário por e-mail e entram no HUB sozinhas.</p>
+      <div class="mn-par">
+        <div class="mn-cartao-mini"><strong>Registros</strong><span>Aberturas feitas pelo escritório e clientes novos.</span></div>
+        <div class="mn-cartao-mini"><strong>Alterações</strong><span>Contrato social, quadro societário, CNAEs, endereço, capital, razão social e outras.</span></div>
+      </div>
+      <h3>Como os registros chegam</h3>
+      <figure class="mn-diagrama" aria-label="Fluxo do registro: do e-mail do Societário à apuração">
+        <svg viewBox="12 46 728 244" role="img" aria-labelledby="mn-fluxo-titulo">
+          <title id="mn-fluxo-titulo">O registro chega sozinho; o administrador revisa e define o responsável</title>
+          <defs><marker id="mn-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-seta"/></marker></defs>
+          <g class="d-linha" fill="none"><path d="M188 112H204" marker-end="url(#mn-seta)"/><path d="M368 112H384" marker-end="url(#mn-seta)"/><path d="M548 112H564" marker-end="url(#mn-seta)"/><path d="M466 164V204" stroke-dasharray="4 4" marker-end="url(#mn-seta)"/></g>
+          <rect class="d-caixa" x="24" y="60" width="164" height="104" rx="10"/>
+          <text class="d-nome" x="36" y="84">1. E-mail recebido</text>
+          <text class="d-txt" x="36" y="104"><tspan x="36">Societário envia à</tspan><tspan x="36" dy="16">fiscal10; assunto com</tspan><tspan x="36" dy="16">ABERTURA, ALTERAÇÃO</tspan><tspan x="36" dy="16">ou CLIENTE NOVO</tspan></text>
+          <rect class="d-caixa" x="204" y="60" width="164" height="104" rx="10"/>
+          <text class="d-nome" x="216" y="84">2. HUB lê o e-mail</text>
+          <text class="d-txt" x="216" y="104"><tspan x="216">A cada 5 minutos;</tspan><tspan x="216" dy="16">pega razão social,</tspan><tspan x="216" dy="16">IE, regime, contatos</tspan><tspan x="216" dy="16">+ dados da Receita</tspan></text>
+          <rect class="d-caixa" x="384" y="60" width="164" height="104" rx="10"/>
+          <text class="d-nome" x="396" y="84">3. Em revisão</text>
+          <text class="d-txt" x="396" y="104"><tspan x="396">Aguardando revisão;</tspan><tspan x="396" dy="16">o administrador é</tspan><tspan x="396" dy="16">avisado no sino</tspan></text>
+          <rect class="d-caixa d-caixa--acento" x="564" y="60" width="164" height="104" rx="10"/>
+          <text class="d-nome" x="576" y="84">4. Responsável</text>
+          <text class="d-txt d-txt--forte" x="576" y="104"><tspan x="576">Administrador define;</tspan><tspan x="576" dy="16">a empresa entra na</tspan><tspan x="576" dy="16">apuração do</tspan><tspan x="576" dy="16">colaborador</tspan></text>
+          <text class="d-txt" x="456" y="188" text-anchor="end">se o nome do e-mail</text>
+          <text class="d-txt" x="456" y="202" text-anchor="end">difere da Receita</text>
+          <rect class="d-caixa d-caixa--alerta" x="384" y="204" width="164" height="72" rx="10"/>
+          <text class="d-nome" x="396" y="228">Razão divergente</text>
+          <text class="d-txt d-txt--forte" x="396" y="248"><tspan x="396">Confira o motivo; use</tspan><tspan x="396" dy="16">a razão da Receita</tspan></text>
+        </svg>
+        <figcaption>Fluxo do registro: do e-mail do Societário à apuração.</figcaption>
+      </figure>
+      <ol class="mn-passos">
+        <li>O Societário envia um e-mail à fiscal10 com <strong>ABERTURA</strong>, <strong>ALTERAÇÃO</strong> ou <strong>CLIENTE NOVO</strong> no assunto e o CNPJ no texto.</li>
+        <li>A cada 5 minutos o HUB lê esses e-mails e cria o registro com o que estiver escrito (razão social, código no Domínio, IE, regime, e-mails, telefones, data de início) e com os dados da Receita (situação, sócios, CNAEs, capital social, porte).</li>
+        <li>O registro entra como <strong>Aguardando revisão</strong> e o administrador recebe o aviso no sino.</li>
+      </ol>
+      <h3>Na ficha do registro</h3>
+      <figure class="mn-figura"><img src="img/registro-ficha.webp" alt="Ficha de um registro: dados da empresa, botão Atualizar da Receita e contatos (exemplo fictício)" width="1018" height="900" loading="lazy"><figcaption>Ficha de um registro (exemplo fictício).</figcaption></figure>
+      <ul class="mn-lista">
+        <li><strong>Atualizar da Receita</strong>: busca de novo os dados públicos do CNPJ (em três bases; se todas estiverem fora do ar, tente mais tarde).</li>
+        <li><strong>Razão divergente</strong>: alerta âmbar quando o nome do e-mail é diferente do da Receita. Confira o motivo (mudança recente de nome, erro de digitação ou CNPJ trocado); se o certo for o da Receita, clique em <strong>Usar a razão social da Receita</strong>.</li>
+        <li><strong>Contatos</strong>: 2 telefones e 2 e-mails, que vão para o cadastro da empresa no Controle de Apuração.</li>
+        <li><strong>Documentos</strong>: anexe e abra contratos e outros arquivos do registro.</li>
+        <li><strong>Marcar como revisado</strong>, <strong>Arquivar</strong> e <strong>Excluir</strong> ficam no topo da ficha; o histórico mostra tudo o que aconteceu.</li>
+      </ul>
+      <figure class="mn-figura"><img src="img/registro-socios.webp" alt="Ficha de um registro: sócios com capital social, atividades (CNAE) e observações (exemplo fictício)" width="1018" height="900" loading="lazy"><figcaption>Sócios, capital social, CNAEs e observações (exemplo fictício).</figcaption></figure>
+      <p><strong>Responsável pela apuração</strong> (só o administrador define): ao escolher o colaborador e salvar, o HUB inclui a empresa na apuração aberta mais recente desse colaborador, envia os contatos ao Controle de Apuração e avisa o responsável no sino e no Chat.</p>
+      <p class="mn-dica"><svg class="mn-ic"><use href="#i-dica"/></svg><span>Para registrar algo que não veio por e-mail, use <strong>Novo registro</strong> ou, na subaba Alterações, <strong>Nova alteração</strong> (marque as categorias e a data da alteração).</span></p>
+    </section>
+
+    <!-- 12 -->
+    <section class="mn-secao" id="apuracao" data-grupo="Escritório" data-rota="app:apuracao" data-caminho="Menu › Escritório › Controle de Apuração">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 12 · Escritório</span>
+        <h2>Controle de Apuração</h2>
+      </header>
+      <p class="mn-lead">A planilha de apuração mensal: cada colaborador acompanha, empresa por empresa, os itens a conferir na competência. Usa o login do HUB e funciona de qualquer lugar.</p>
+      <h3>O dia a dia</h3>
+      <ol class="mn-passos">
+        <li>No topo, escolha a <strong>Competência</strong> (‹ mês › ou <strong>Atual</strong>). O administrador escolhe também o <strong>Responsável</strong> (de quem é a carteira).</li>
+        <li>Cada linha é uma empresa; as colunas são os itens do <strong>checklist da empresa</strong>. Um clique na célula avança a situação (pendente, concluído, alerta etc.).</li>
+        <li>O botão direito escolhe a situação e o grifo da célula. Arraste os cabeçalhos para reordenar as colunas e a borda direita deles para mudar a largura.</li>
+        <li><strong>Salvar apuração</strong> grava o andamento. No fim do mês, <strong>Fechar Apuração</strong> encerra a competência; para mudar algo depois, <strong>Reabrir apuração</strong>.</li>
+      </ol>
+      <div class="mn-par">
+        <div class="mn-cartao-mini"><strong>Encontrar e organizar</strong><span><b>Pesquisar</b> (nome, CNPJ, Domínio, contatos), filtros por <b>Situação</b> e <b>Regime</b>, <b>Ordenar</b> (A-Z, progresso, alertas primeiro ou ordem manual arrastando) e <b>Exportar XLSX</b>.</span></div>
+        <div class="mn-cartao-mini"><strong>Cadastro da empresa</strong><span>Clique no nome: CNPJ, código no Domínio, regime, <b>Telefone 1 e 2</b>, <b>E-mail 1 e 2</b>, particularidades, observações, documentos (até 25 MB por arquivo) e o histórico da empresa.</span></div>
+      </div>
+      <p>Empresas definidas pela aba Registros entram sozinhas na apuração aberta do responsável, já com os contatos.</p>
+      <p><strong>Administrador:</strong> importar empresas (XLS/XLSX), criar colunas do checklist, publicar alertas para a equipe, dashboard e histórico administrativo, backup e restauração.</p>
+      <p class="mn-atencao"><svg class="mn-ic"><use href="#i-atencao"/></svg><span>O Controle de Apuração do servidor (HTSERVER) continua em uso em paralelo até a migração da base.</span></p>
+    </section>
+
+    <!-- 13 -->
+    <section class="mn-secao" id="escritorio" data-grupo="Escritório">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 13 · Escritório</span>
+        <h2>Férias, Onboarding, Carteira e Informativos</h2>
+      </header>
+      <div class="mn-grade">
+        <article class="mn-cartao" id="ferias" data-rota="app:ferias" data-caminho="Menu › Escritório › Controle de Férias">
+          <h3>Controle de Férias</h3>
+          <p class="mn-cartao-desc">Férias e ausências da equipe, com saldo por semestre e feriados.</p>
+          <p><strong>Painel</strong> mostra o saldo de cada um; <strong>Calendário</strong> mostra quem está fora em cada dia; <strong>Férias</strong> e <strong>Ausências</strong> registram os períodos. Administradores e gestores administram o controle; <strong>Backup XLSX</strong> exporta tudo.</p>
+        </article>
+        <article class="mn-cartao" id="onboarding" data-rota="app:onboarding" data-caminho="Menu › Escritório › Onboarding">
+          <h3>Onboarding</h3>
+          <p class="mn-cartao-desc">Ambiente contratual da entrada de novos clientes: Contrato, Adendo, matriz de responsabilidades e checklist.</p>
+          <p>Abra o cliente, preencha ou confira cada documento e marque o checklist conforme as etapas forem cumpridas.</p>
+        </article>
+        <article class="mn-cartao" id="carteira" data-rota="app:carteira" data-caminho="Menu › Escritório › Carteira de clientes">
+          <h3>Carteira de clientes</h3>
+          <p class="mn-cartao-desc">Relação das empresas por competência mensal: regime, situação, responsáveis (Fiscal, Contábil, Pessoal), contatos, sócios e honorários.</p>
+          <p>No HUB é um espelho só para consulta, sempre atualizado: use <strong>Pesquisa geral</strong>, os filtros (Ativas, Inativas, Em dia, Em atraso) e <strong>Exportar XLSX</strong>. Inclusões e alterações são feitas pelo administrador no app Carteira (<strong>Abrir app Carteira ↗</strong>).</p>
+        </article>
+        <article class="mn-cartao" id="informativos" data-rota="app:informativos" data-caminho="Menu › Escritório › Informativos">
+          <h3>Informativos</h3>
+          <p class="mn-cartao-desc">Biblioteca de informativos do Departamento Tributário, com rascunhos, publicação e versões.</p>
+          <p>Todos leem e baixam os publicados (DOCX, PDF, HTML, PPTX). Administradores e gestores importam (DOCX, PDF ou HTML), criam pelo template, editam e publicam; alterações ficam em rascunho até a publicação.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="mn-secao" id="simuladores" data-grupo="Simuladores">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 14 · Simuladores</span>
+        <h2>Simuladores e calculadoras</h2>
+      </header>
+      <p class="mn-lead">No menu, <strong>Simuladores</strong> abre a lista. Todos seguem o mesmo desenho: <strong>dados à esquerda, resultado à direita</strong>, atualizado enquanto você digita, com a <strong>memória de cálculo</strong> e a base legal conferida (data no topo). Use <strong>Copiar</strong> ou <strong>Copiar memória</strong> para levar o resultado a um e-mail ou parecer.</p>
+      <figure class="mn-figura"><img src="img/simulador-fator-r.webp" alt="Exemplo de simulador (Fator R): dados à esquerda, resultado e memória de cálculo à direita" width="1200" height="900" loading="lazy"><figcaption>Exemplo: Fator R. Dados à esquerda, resultado e memória à direita.</figcaption></figure>
+      <div class="mn-grade mn-grade--sim">
+        <article class="mn-cartao" id="sim-aplicacoes" data-rota="app:sim-aplicacoes-financeiras" data-caminho="Menu › Simuladores › Aplicações financeiras"><h3>Aplicações financeiras</h3><p>Rendimentos, resgates, IR retido e simulação de IRPJ/CSLL e PIS/Cofins sobre aplicações. Os projetos ficam guardados neste navegador; use o backup <strong>.htaf</strong> para levar a outro computador.</p></article>
+        <article class="mn-cartao" id="sim-mapa-icms" data-rota="app:sim-mapa-icms" data-caminho="Menu › Simuladores › Mapa de alíquotas ICMS"><h3>Mapa de alíquotas ICMS</h3><p>Alíquota interestadual nas saídas do RS (7% ou 12%) por UF de destino, no mapa ou na lista, com DIFAL e a transição para o IBS; opção de 4% para importados.</p></article>
+        <article class="mn-cartao" id="sim-difal" data-rota="app:sim-difal-antecipacao-rs" data-caminho="Menu › Simuladores › DIFAL e antecipação RS"><h3>DIFAL e antecipação RS</h3><p>Compras de outras UFs (DIFAL de uso e consumo, antecipação do art. 46, § 4º, ICMS-ST e DIFAL-ST) e vendas do RS (EC 87, contribuinte e DIFAL-ST), com alertas e lista exportável.</p></article>
+        <article class="mn-cartao" id="sim-ibs-cbs-simples" data-rota="app:sim-ibs-cbs-simples" data-caminho="Menu › Simuladores › Alíquota IBS/CBS no Simples"><h3>Alíquota IBS/CBS no Simples</h3><p>Percentuais de CBS e IBS dentro do Simples Nacional para destacar na NF-e e NFS-e, de 2027 a 2033 (pela RBT12 ou pela alíquota efetiva).</p></article>
+        <article class="mn-cartao" id="sim-aliquota-efetiva" data-rota="app:sim-aliquota-efetiva-simples" data-caminho="Menu › Simuladores › Alíquota efetiva do Simples"><h3>Alíquota efetiva do Simples</h3><p>Alíquota efetiva, faixa, valor estimado do DAS, partilha por tributo e os percentuais de ICMS (crédito na NF-e) e ISS (retenção na NFS-e).</p></article>
+        <article class="mn-cartao" id="sim-fator-r" data-rota="app:sim-fator-r" data-caminho="Menu › Simuladores › Fator R"><h3>Fator R</h3><p>Folha ÷ receita dos 12 meses, anexo aplicável (III ou V), DAS do mês e quanto de folha falta para 28%. A aba <strong>Monitoramento</strong> acompanha mês a mês por empresa, com registro no Controle de Apuração.</p></article>
+        <article class="mn-cartao" id="sim-retencoes" data-rota="app:sim-retencoes-nfse" data-caminho="Menu › Simuladores › Retenções em NFS-e"><h3>Retenções em NFS-e</h3><p>IR, PIS/Cofins/CSLL, INSS 11% e ISS retidos pelo tomador (empresa privada, órgão federal, estado ou município), com o texto pronto para a nota.</p></article>
+        <article class="mn-cartao" id="sim-imobiliario" data-rota="app:sim-cbs-ibs-imobiliario" data-caminho="Menu › Simuladores › CBS/IBS Imobiliário"><h3>CBS/IBS Imobiliário</h3><p>Venda, locação, incorporação e loteamento: redutores de ajuste e social, reduções de 50% e 70%, opções transitórias e comparativo 2026–2033.</p></article>
+        <article class="mn-cartao" id="sim-rural" data-rota="app:sim-rural" data-caminho="Menu › Simuladores › CBS/IBS Rural"><h3>CBS/IBS Rural</h3><p>Produtor rural contribuinte ou não (limite de R$ 3,6 milhões), crédito presumido de equilíbrio e carga na venda com redução de 60% ou alíquota zero.</p></article>
+      </div>
+      <p class="mn-atencao"><svg class="mn-ic"><use href="#i-atencao"/></svg><span>Os simuladores são ferramentas de apoio: confira sempre a legislação vigente antes de orientar o cliente.</span></p>
+    </section>
+
+    <!-- 15 -->
+    <section class="mn-secao" id="administracao" data-grupo="Sistema">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 15 · Sistema</span>
+        <h2>Para administradores e gestores</h2>
+      </header>
+      <p class="mn-lead">O grupo <strong>Sistema</strong> do menu muda conforme o perfil:</p>
+      <div class="mn-tabela"><table class="mn-tabela-perfis">
+        <thead><tr><th>Menu</th><th>Colaborador</th><th>Gestor</th><th>Administrador</th></tr></thead>
+        <tbody>
+          <tr><td>Coordenação</td><td><span class="mn-nao">—</span></td><td><span class="mn-sim">Sim</span></td><td><span class="mn-sim">Sim</span></td></tr>
+          <tr><td>Histórico</td><td><span class="mn-nao">—</span></td><td><span class="mn-nao">—</span></td><td><span class="mn-sim">Sim</span></td></tr>
+          <tr><td>Configurações</td><td><span class="mn-nao">—</span></td><td><span class="mn-nao">—</span></td><td><span class="mn-sim">Sim</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="mn-sub" id="coordenacao" data-rota="coord" data-caminho="Menu › Sistema › Coordenação">
+        <h3>Coordenação</h3>
+        <p>Painel da coordenação tributária, com as abas <strong>Resumo geral</strong>, <strong>Lembretes avaliação</strong>, <strong>Itens de pauta e lembretes</strong> e <strong>Relatórios e e-mails</strong>.</p>
+        <figure class="mn-figura"><img src="img/coordenacao.webp" alt="Coordenação: Resumo geral com indicadores, lembretes de avaliação e pautas" width="1200" height="560" loading="lazy"><figcaption>Coordenação: Resumo geral.</figcaption></figure>
+        <ul class="mn-lista">
+          <li><strong>+ Lembrete</strong> e <strong>+ Pauta</strong> criam itens com prioridade e prazo; cada item pode ser concluído, editado, ocultado ou excluído.</li>
+          <li><strong>Lembrete de avaliação</strong> para um colaborador vai automático por e-mail e para o Quadro particular dele, onde fica 30 dias (ou até ser excluído). Ao concluir, o colaborador é avisado no sino e o aviso fica opaco com “Concluído pela coordenação” por 5 dias.</li>
+        </ul>
+      </div>
+      <div class="mn-sub" id="historico" data-rota="historico" data-caminho="Menu › Sistema › Histórico">
+        <h3>Histórico</h3>
+        <p>Auditoria de quem criou, editou, concluiu ou excluiu itens em Pautas, Avisos, Tarefas, Férias, Apuração e Registros. Filtre por período (<strong>De</strong>, <strong>Até</strong>), <strong>Módulo</strong>, <strong>Usuário</strong> ou texto e use <strong>Exportar Excel</strong>. Ações automáticas do HUB aparecem com o usuário <strong>Sistema</strong>.</p>
+      </div>
+      <div class="mn-sub" id="configuracoes" data-rota="admin" data-caminho="Menu › Sistema › Configurações">
+        <h3>Configurações: usuários e senhas</h3>
+        <p><strong>Criar usuário:</strong> Nome, E-mail e Perfil (Administrador, Gestor ou Colaborador). Em <strong>Senha</strong>, deixe <strong>Gerar senha provisória e enviar por e-mail</strong>: o HUB cria a senha e a envia direto à pessoa, sem ninguém digitá-la. Se o e-mail falhar, a senha fica guardada só para você, escondida até clicar em <strong>Mostrar</strong>.</p>
+        <figure class="mn-figura"><img src="img/configuracoes.webp" alt="Configurações: lista de usuários e o formulário Novo usuário com as opções de senha" width="1200" height="900" loading="lazy"><figcaption>Configurações: usuários e o formulário Novo usuário.</figcaption></figure>
+        <div class="mn-tabela"><table>
+          <thead><tr><th>Opção</th><th>Efeito</th></tr></thead>
+          <tbody>
+            <tr><td>Exigir troca de senha no primeiro acesso</td><td>O HUB só libera depois que a pessoa cria a própria senha.</td></tr>
+            <tr><td>Impedir que o usuário troque a senha</td><td>A opção “Trocar senha” some do menu da pessoa; só o administrador altera.</td></tr>
+            <tr><td>Definir a senha eu mesmo</td><td>Você digita a senha (mínimo 8 caracteres) em vez de o HUB gerar.</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Editar</strong> um usuário permite mudar nome, perfil, gerar nova senha provisória e as opções acima; <strong>Desativar</strong> bloqueia o acesso sem apagar o histórico. Os selos <strong>Senha provisória</strong> e <strong>Troca de senha bloqueada</strong> aparecem na lista. Toda troca de senha feita pelo próprio usuário gera um aviso no seu sino.</p>
+        <p>Ainda em Configurações: <strong>Saúde operacional do HUB</strong> (checklist técnico), o console de e-mails e o roteiro de homologação.</p>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="mn-secao" id="duvidas" data-grupo="Ajuda">
+      <header class="mn-secao-topo">
+        <span class="mn-rotulo">Seção 16 · Ajuda</span>
+        <h2>Dúvidas frequentes</h2>
+      </header>
+      <div class="mn-faq">
+        <details><summary>O e-mail com a senha não chegou</summary><p>Procure em Spam e Promoções. Se não estiver lá, peça ao administrador uma nova senha provisória.</p></details>
+        <details><summary>Esqueci a senha</summary><p>Peça ao administrador uma nova senha provisória.</p></details>
+        <details><summary>“Trocar senha” não aparece no menu</summary><p>A coordenação bloqueou a troca para o seu usuário; peça a alteração ao administrador.</p></details>
+        <details><summary>Uma tela não carregou ou ficou em branco</summary><p>Tecle <strong>F5</strong>. Se continuar, saia e entre de novo.</p></details>
+        <details><summary>Não recebo avisos do navegador</summary><p>No Calendário, clique em <strong>Notif. bloqueadas</strong>; no Chat, em <strong>Ativar alertas</strong>; depois clique em <strong>Permitir</strong>.</p></details>
+        <details><summary>O mês aparece “não carregado” na Agenda tributária</summary><p>A Receita ainda não publicou; use <strong>Atualizar / Importar</strong> ou <strong>Ver no gov.br</strong>.</p></details>
+        <details><summary>“Consulta indisponível” ao buscar um CNPJ</summary><p>As bases públicas da Receita estão fora do ar; tente em alguns minutos.</p></details>
+        <details><summary>O visual mudou e prefiro o antigo</summary><p>Quadro geral › <strong>Visual clássico</strong>. Para voltar: <strong>Visual premium</strong>.</p></details>
+      </div>
+      <div class="mn-sub" id="relatar">
+        <h3>Como relatar um problema ou sugestão</h3>
+        <p>Mande uma mensagem pelo <strong>Chat</strong> do HUB para o administrador com:</p>
+        <ol class="mn-passos">
+          <li>o nome da tela (por exemplo, “Calendário de Tarefas”);</li>
+          <li>o que você fez e o que aconteceu;</li>
+          <li>um print da tela (tecla <strong>Windows + Shift + S</strong> salva o recorte; anexe-o pelo clipe da conversa).</li>
+        </ol>
+      </div>
+    </section>
+
+    <p class="mn-vazio" id="mn-vazio" hidden>Nada encontrado. Tente outra palavra, como “senha”, “pauta” ou “apuração”.</p>
+    <footer class="mn-rodape">Manual do HUB Depto Tributário · H. Teixeira Contabilidade · atualizado em 01/12/2026</footer>
+  </main>
+</div>
+
+<button class="mn-subir" id="mn-subir" type="button" title="Voltar ao topo" hidden><svg class="mn-ic"><use href="#i-topo"/></svg><span class="sr">Voltar ao topo</span></button>
+
+<dialog class="mn-zoom" id="mn-zoom" aria-label="Imagem ampliada">
+  <button class="mn-botao mn-botao--icone mn-zoom-fechar" type="button" id="mn-zoom-fechar" title="Fechar (Esc)"><svg class="mn-ic"><use href="#i-fechar"/></svg><span class="sr">Fechar</span></button>
+  <img id="mn-zoom-img" alt="">
+  <p id="mn-zoom-legenda"></p>
+</dialog>
+
+<script src="manual.js?v=1"></script>
+<script src="/apps/hub-app-shell.js" defer></script>
+</body>
+</html>

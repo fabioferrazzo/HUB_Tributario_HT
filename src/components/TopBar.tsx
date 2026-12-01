@@ -1,4 +1,4 @@
-import { Bell, CalendarDays, CheckCircle2, Clock3, ExternalLink, Maximize2, Menu, MessagesSquare, Minimize2, RotateCw, X } from "lucide-react";
+import { Bell, CalendarDays, CheckCircle2, CircleHelp, Clock3, ExternalLink, Maximize2, Menu, MessagesSquare, Minimize2, RotateCw, X } from "lucide-react";
 import type { HubNotification, HubRoute, HubUser } from "../types";
 import { downloadDocxReport } from "../lib/reportExport";
 import { getErrorMessage, getInitials } from "../lib/formatters";
@@ -41,7 +41,8 @@ export function TopBar({
   onOpenWindow,
   onReload,
   chatNaoLidas = 0,
-  onChat
+  onChat,
+  onAjuda
 }: {
   route: HubRoute;
   notificationItems: HubNotification[];
@@ -57,6 +58,7 @@ export function TopBar({
   onReload?: () => void;
   chatNaoLidas?: number;
   onChat?: () => void;
+  onAjuda?: () => void;
 }) {
   const label = routes.find((item) => item.id === route)?.label || "Inicio";
   const agora = useAgora();
@@ -126,6 +128,11 @@ export function TopBar({
           <Clock3 size={14} />
           <time dateTime={agora.toISOString()}>{agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}</time>
         </div>
+        {onAjuda ? (
+          <button aria-label="Manual: ajuda desta tela" className="notification-button topbar-ajuda" title="Manual: ajuda desta tela" type="button" onClick={onAjuda}>
+            <CircleHelp size={18} strokeWidth={1.6} />
+          </button>
+        ) : null}
         {onChat ? (
           <button aria-label={chatNaoLidas ? `Chat: ${chatNaoLidas} mensagem(ns) não lida(s)` : "Chat"} className="notification-button" title="Chat" type="button" onClick={onChat}>
             <MessagesSquare size={18} strokeWidth={1.6} />
