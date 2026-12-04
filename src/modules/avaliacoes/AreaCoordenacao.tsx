@@ -10,6 +10,7 @@ import {
   FileSpreadsheet,
   Mail,
   MessageSquareReply,
+  NotebookPen,
   RefreshCw,
   RotateCcw,
   Save,
@@ -51,6 +52,8 @@ import {
   type Painel,
   type ParteCoordenacao
 } from "../../lib/avaliacoes";
+import { listarAnotacoes, type Anotacao } from "../../lib/avaliacoesAnotacoes";
+import { Anotacoes } from "./Anotacoes";
 import { BotoesArquivos, MODELO_EMAIL, anexosDa, preencherModelo } from "./Arquivos";
 import { baixarConsolidado } from "./exportar";
 import { Formulario, Medias } from "./Formulario";
@@ -86,6 +89,44 @@ export function AreaCoordenacao({ user }: { user: HubUser }) {
   const [mostrarSub, setMostrarSub] = useState(false);
   const [resposta, setResposta] = useState("");
   const [fechadas, alternar] = useSecoes();
+  // Janela "Anotações" (recomendações anotadas durante o mês)
+  const [anotJanela, setAnotJanela] = useState<{ filtro: { colaboradorId: string; competencia: string } | null } | null>(null);
+  const [anotacoes, setAnotacoes] = useState<Anotacao[]>([]);
+  const [anotCarregando, setAnotCarregando] = useState(false);
+  const [anotErro, setAnotErro] = useState("");
+
+  async function carregarAnotacoes() {
+    setAnotCarregando(true);
+    try {
+      setAnotacoes(await listarAnotacoes(user));
+      setAnotErro("");
+    } catch (e) {
+      setAnotErro(getErrorMessage(e));
+    } finally {
+      setAnotCarregando(false);
+    }
+  }
+
+  useEffect(() => {
+    void carregarAnotacoes();
+  }, []); // eslint-disable-line
+
+  function abrirAnotacoes(filtro: { colaboradorId: string; competencia: string } | null) {
+    setAnotJanela({ filtro });
+    void carregarAnotacoes();
+  }
+
+  // Anotação enviada: atualiza a correção aberta (se for dela) e o painel.
+  async function aoEnviarAnotacao(n: Anotacao) {
+    if (aberta && n.avaliacao?.id === aberta.id && !sujo) {
+      try {
+        aplicar(await obterAvaliacao(user, aberta.id));
+        setAviso({ texto: "Anotação incluída nas Recomendações da coordenação desta avaliação." });
+      } catch (e) {
+        setAviso({ texto: getErrorMessage(e), erro: true });
+      }
+    } else if (!aberta) void carregar();
+  }
 
   async function carregar(c = comp) {
     setCarregando(true);
@@ -309,8 +350,26 @@ export function AreaCoordenacao({ user }: { user: HubUser }) {
     setAviso({ texto: `${ok} e-mail(s) enviado(s).${falhas.length ? ` Falharam: ${falhas.join("; ")}` : ""}`, erro: falhas.length > 0 });
   }
 
+  const janelaAnotacoes = anotJanela ? (
+    <Anotacoes
+      anotacoes={anotacoes}
+      avaliacaoAberta={aberta ? { id: aberta.id, sujo } : null}
+      carregando={anotCarregando}
+      colaboradores={painel?.colaboradores || []}
+      competenciaPadrao={aberta?.competencia || comp}
+      erro={anotErro}
+      filtroInicial={anotJanela.filtro}
+      user={user}
+      onAlterada={setAnotacoes}
+      onEnviada={(n) => void aoEnviarAnotacao(n)}
+      onFechar={() => setAnotJanela(null)}
+      onRecarregar={() => void carregarAnotacoes()}
+    />
+  ) : null;
+
   // ------------------------------------------------------------------ editor
   if (aberta) {
+    const anotDaAvaliacao = anotacoes.filter((n) => n.colaboradorId === aberta.userId && n.competencia === aberta.competencia).length;
     const st = aberta.status;
     const edita = podeAcao("corrigir", st, "coordenacao");
     const coordMostrar = edita ? parte : aberta.coordenacao || coordenacaoVazia();
@@ -392,6 +451,16 @@ export function AreaCoordenacao({ user }: { user: HubUser }) {
               </button>
             ) : null}
             <span className="avd-espaco" />
+            <button
+              className="avd-btn"
+              title="Anotações deste colaborador nesta competência (podem ir para as recomendações)"
+              type="button"
+              onClick={() => abrirAnotacoes({ colaboradorId: aberta.userId, competencia: aberta.competencia })}
+            >
+              <NotebookPen size={15} strokeWidth={1.6} />
+              Anotações
+              {anotDaAvaliacao ? <span className="avd-anot-contagem">{anotDaAvaliacao}</span> : null}
+            </button>
             <BotoesArquivos avaliacao={{ ...aberta, coordenacao: coordMostrar }} coordenacao onAviso={(texto, erro) => setAviso({ texto, erro })} />
             <button className="avd-btn avd-btn--perigo avd-btn--icone" disabled={ocupado} title="Excluir avaliação" type="button" onClick={excluir}>
               <Trash2 size={15} strokeWidth={1.6} />
@@ -445,6 +514,7 @@ export function AreaCoordenacao({ user }: { user: HubUser }) {
             ) : null}
           </div>
         </section>
+        {janelaAnotacoes}
       </div>
     );
   }
@@ -495,6 +565,11 @@ export function AreaCoordenacao({ user }: { user: HubUser }) {
           <button className="avd-btn" disabled={ocupado || !(grupos.finalizada || []).length} type="button" onClick={enviarFinalizadas}>
             <Mail size={15} strokeWidth={1.6} />
             Enviar finalizadas por e-mail
+          </button>
+          <button className="avd-btn" title="Recomendações anotadas durante o mês para cada colaborador" type="button" onClick={() => abrirAnotacoes(null)}>
+            <NotebookPen size={15} strokeWidth={1.6} />
+            Anotações
+            {anotacoes.length ? <span className="avd-anot-contagem">{anotacoes.length}</span> : null}
           </button>
           {outras.length ? (
             <span className="avd-dica" style={{ marginLeft: 8 }}>
@@ -552,6 +627,7 @@ export function AreaCoordenacao({ user }: { user: HubUser }) {
           )}
         </div>
       </section>
+      {janelaAnotacoes}
     </div>
   );
 }
