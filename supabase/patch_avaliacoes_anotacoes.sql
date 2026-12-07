@@ -95,7 +95,7 @@ begin
   if v_txt = '' then raise exception 'Escreva a anotação.'; end if;
   if length(v_txt) > 4000 then raise exception 'Anotação com mais de 4.000 caracteres.'; end if;
   if coalesce(p_competencia, '') !~ '^\d{4}-(0[1-9]|1[0-2])$' then raise exception 'Competência inválida.'; end if;
-  if not exists (select 1 from public.profiles where id = p_colaborador and coalesce(active, true) and coalesce(role, '') <> 'admin') then
+  if not exists (select 1 from public.profiles where id = p_colaborador and coalesce(active, true) and coalesce(role::text, '') <> 'admin') then
     raise exception 'Escolha um colaborador ativo.';
   end if;
   if p_id is null then
